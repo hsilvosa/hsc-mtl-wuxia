@@ -1,0 +1,63 @@
+# =============================================================================
+# Environment files & local credentials
+# =============================================================================
+.env
+*.env
+**/.env
+
+# =============================================================================
+# Python caches, IDE & local worktrees
+# =============================================================================
+**/__pycache__/
+*.py[cod]
+/.kilo/
+
+# =============================================================================
+# Documentation (only final thesis & defense slides are tracked)
+# =============================================================================
+/docs/*
+!/docs/memoria-TFG-Hugo Silvosa Cuervo.pdf
+!/docs/TFG-defensa-HSilvosa.pdf
+
+# =============================================================================
+# Media & figures
+# =============================================================================
+/images/
+/figures/
+
+# =============================================================================
+# Local logs, checkpoints & caches
+# =============================================================================
+/logs/
+/models/
+/huggingface/
+
+# =============================================================================
+# Corpus data & preprocessing pipelines
+# =============================================================================
+/wuxia_corpus/data/
+/wuxia_corpus/aligners/
+/wuxia_corpus/logs/
+/wuxia_corpus/stats.txt
+/wuxia_corpus/tiempos.txt
+/wuxia_corpus/src/alignment/
+/wuxia_corpus/src/analysis/
+/wuxia_corpus/src/preprocessing/english.py
+/wuxia_corpus/tests/
+/preprocessing/
+/processed_data/
+
+# =============================================================================
+# Experimental pipelines & raw generation outputs
+# =============================================================================
+/src/LLM/cesga/
+/src/LLM/evaluation/
+/src/LLM/notebook_local/
+/src/NMT/notebooks/
+/src/NMT/evaluation/
+/src/SMT/
+
+# =============================================================================
+# Evaluation outputs & local artifacts
+# =============================================================================
+/results/

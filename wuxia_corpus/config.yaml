@@ -1,0 +1,68 @@
+# Corpus Configuration
+# Centralizes relative paths and parameters for the corpus processing utilities.
+# Raw, segmented, and aligned novel texts under data/ are excluded from public tracking.
+
+datasets:
+  awe:
+    name: "A Will Eternal"
+    full_name: "A Will Eternal (AWE)"
+    raw_dir: "data/awe/raw"
+    segmented_dir: "data/awe/segmented/chapter"
+    processed_dir: "data/awe/processed"
+    source_files:
+      chinese: "awe_ch.txt"
+      english: "awe_en.txt"
+    output_prefix: "final_awe"
+
+  condor:
+    name: "The Condor Trilogy"
+    full_name: "The Condor Trilogy (Jin Yong)"
+    raw_dir: "data/condor/raw"
+    processed_dir: "data/condor/processed"
+    output_prefix: "final_condor"
+    variants:
+      - name: "condor_1"
+        segmented_dir: "data/condor/segmented/Condor1"
+        source_files:
+          chinese: "chinese_condor_1.txt"
+          english: "english_condor_1.txt"
+      - name: "condor_2"
+        segmented_dir: "data/condor/segmented/Condor2"
+        source_files:
+          chinese: "chinese_condor_2.txt"
+          english: "english_condor_2.txt"
+      - name: "condor_3"
+        segmented_dir: "data/condor/segmented/Condor3"
+        source_files:
+          chinese: "chinese_condor_3.txt"
+          english: "english_condor_3.txt"
+
+  gu:
+    name: "Reverend Insanity"
+    full_name: "Reverend Insanity (Gu Zhenren)"
+    raw_dir: "data/gu/raw"
+    segmented_dir: "data/gu/segmented/chapter"
+    processed_dir: "data/gu/processed"
+    source_files:
+      chinese: "guzhenren_ch.txt"
+      english: "guzhenren_en.txt"
+    output_prefix: "final_gu"
+
+alignment:
+  max_source_group: 7
+  max_target_group: 7
+  skip_penalty: -0.5
+  group_size_penalty: 0.0
+
+preprocessing:
+  chinese:
+    script: "src/preprocessing/chinese.py"
+    output_dir: "segmented/chapter"
+
+  pdf_reader:
+    script: "src/common/pdf_reader.py"
+
+output:
+  logs_dir: "logs"
+  alignment_format: "txt"
+  encoding: "utf-8"
